@@ -2,6 +2,10 @@
 
 Click the pink **♥ Love Bomb** button in the bottom-right status bar. Your whole VS Code window fills with soft pink hearts, tiny sparkles, and gently twirling love. Keep coding while they float past.
 
+![Love Bomb preview: pink hearts and tiny sparkles floating across the VS Code editor, sidebar, and toolbar](media/love-bomb-demo.gif)
+
+*A little love for your code. Click **♥ Love Bomb** or press **Ctrl+Alt+Shift+H** to start; **Esc** to stop.*
+
 - Hearts float over the editor, sidebar, tabs, and terminal.
 - Soft pink gradients, little highlights, different sizes, and gentle swaying.
 - Click the button again or press **Escape** to stop. Hearts fade away after 12 seconds by default.

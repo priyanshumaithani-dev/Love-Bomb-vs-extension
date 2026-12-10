@@ -12,3 +12,4 @@ node_modules/**
 .vscodeignore
 package-lock.json
 PUBLISHING.md
+media/love-bomb-demo.gif

@@ -1,0 +1,293 @@
+{
+  "name": "love-bomb",
+  "displayName": "   💗",
+  "description": "One click. A whole VS Code window full of soft, floating pink hearts. For Windows.",
+  "version": "0.2.0",
+  "publisher": "priyanshu-dev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "hearts",
+    "pink",
+    "cute",
+    "animation",
+    "love"
+  ],
+  "icon": "media/icon.png",
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onUri"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "loveBomb.toggle",
+        "title": "Toggle Hearts",
+        "category": "Love Bomb",
+        "icon": "$(heart-filled)"
+      },
+      {
+        "command": "loveBomb.burst",
+        "title": "Shower Me With Hearts",
+        "category": "Love Bomb",
+        "icon": "$(heart-filled)"
+      },
+      {
+        "command": "loveBomb.stop",
+        "title": "Stop Hearts",
+        "category": "Love Bomb"
+      },
+      {
+        "command": "loveBomb.customize",
+        "title": "Customize Button",
+        "category": "Love Bomb"
+      },
+      {
+        "command": "loveBomb.settings",
+        "title": "Animation and Trigger Settings",
+        "category": "Love Bomb"
+      },
+      {
+        "command": "loveBomb.run",
+        "title": "Run Command and Celebrate",
+        "category": "Love Bomb"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "loveBomb.toggle",
+          "group": "navigation@100",
+          "when": "config.loveBomb.button.showInEditorTitle"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "loveBomb.toggle",
+          "group": "navigation@100",
+          "when": "config.loveBomb.button.showInSourceControl"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "loveBomb.run",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "loveBomb.toggle",
+        "key": "ctrl+alt+shift+h"
+      },
+      {
+        "command": "loveBomb.stop",
+        "key": "escape",
+        "when": "loveBomb.running && !suggestWidgetVisible && !findWidgetVisible && !renameInputVisible && !inQuickOpen"
+      }
+    ],
+    "configuration": {
+      "title": "Love Bomb",
+      "properties": {
+        "loveBomb.duration": {
+          "type": "number",
+          "default": 12,
+          "minimum": 3,
+          "maximum": 60,
+          "description": "How many seconds the hearts float before gently fading away."
+        },
+        "loveBomb.intensity": {
+          "type": "string",
+          "enum": [
+            "subtle",
+            "lovely",
+            "overload"
+          ],
+          "default": "lovely",
+          "enumDescriptions": [
+            "A little sprinkle of love.",
+            "A whole window of pink hearts.",
+            "So. Many. Hearts."
+          ],
+          "description": "How many hearts fill your window."
+        },
+        "loveBomb.motion": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "full",
+            "reduced"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "Respect the Windows animation preference.",
+            "Floating, swaying, twirling hearts.",
+            "Fewer hearts with gentle fading and very little movement."
+          ],
+          "description": "Choose the animation style."
+        },
+        "loveBomb.button.label": {
+          "type": "string",
+          "default": "Love Bomb",
+          "maxLength": 40,
+          "description": "Text beside the status-bar heart. Leave empty for an icon-only button."
+        },
+        "loveBomb.button.activeLabel": {
+          "type": "string",
+          "default": "Feeling loved",
+          "maxLength": 40,
+          "description": "Button text while hearts are floating."
+        },
+        "loveBomb.button.icon": {
+          "type": "string",
+          "default": "heart-filled",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Status-bar Codicon name, such as heart-filled, heart, sparkle, or rocket."
+        },
+        "loveBomb.button.color": {
+          "type": "string",
+          "default": "#ff91c1",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Status-bar button color."
+        },
+        "loveBomb.button.alignment": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "right",
+          "description": "Side of the status bar."
+        },
+        "loveBomb.button.priority": {
+          "type": "number",
+          "default": 100,
+          "description": "Position within its side of the status bar; higher values appear farther left."
+        },
+        "loveBomb.button.showInStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the editable status-bar button."
+        },
+        "loveBomb.button.showInEditorTitle": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a heart in the editor toolbar."
+        },
+        "loveBomb.button.showInSourceControl": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show a heart in the Source Control toolbar."
+        },
+        "loveBomb.performance.prewarm": {
+          "type": "boolean",
+          "default": true,
+          "description": "Prepare the local renderer at startup so the first click does not wait for PowerShell and sprite compilation."
+        },
+        "loveBomb.performance.maxHearts": {
+          "type": "number",
+          "default": 160,
+          "minimum": 24,
+          "maximum": 420,
+          "description": "Maximum visible particles. Lower this on slower machines; 90-150 is a light shower."
+        },
+        "loveBomb.triggers.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic celebrations after successful commands and tasks."
+        },
+        "loveBomb.triggers.terminalCommands": {
+          "type": "array",
+          "default": [
+            {
+              "command": "git push"
+            }
+          ],
+          "description": "Celebrate successful terminal commands matching these command prefixes. Requires terminal shell integration. Compound shell expressions are excluded.",
+          "items": {
+            "type": "object",
+            "required": [
+              "command"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "command": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Command prefix, such as git push, npm test, or npm run build."
+              },
+              "duration": {
+                "type": "number",
+                "minimum": 3,
+                "maximum": 60
+              },
+              "intensity": {
+                "type": "string",
+                "enum": [
+                  "subtle",
+                  "lovely",
+                  "overload"
+                ]
+              },
+              "motion": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "full",
+                  "reduced"
+                ]
+              },
+              "maxHearts": {
+                "type": "number",
+                "minimum": 24,
+                "maximum": 420
+              }
+            }
+          }
+        },
+        "loveBomb.triggers.tasks": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Task names to celebrate after exit code 0. Use * for all tasks."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "check": "tsc -p . --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test .test-dist/test/overlay-controller.test.js .test-dist/test/trigger-matcher.test.js .test-dist/test/extension.test.js",
+    "package": "npx --yes --package=node@22 --package=@vscode/vsce@4.1.1 -- vsce package --no-dependencies --allow-missing-repository --out love-bomb-0.2.0.vsix",
+    "test:native": "node scripts/smoke-native.cjs",
+    "benchmark": "powershell -NoProfile -ExecutionPolicy Bypass -STA -File scripts/benchmark-renderer.ps1"
+  },
+  "devDependencies": {
+    "@types/node": "18.19.130",
+    "@types/vscode": "1.93.0",
+    "typescript": "7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/priyanshumaithani-dev/Love-Bomb-vs-extension.git"
+  }
+}

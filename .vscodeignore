@@ -1,0 +1,14 @@
+.vscode/**
+test/**
+src/**
+tsconfig*.json
+.test-dist/**
+scripts/**
+artifacts/**
+node_modules/**
+*.vsix
+.gitignore
+.gitattributes
+.vscodeignore
+package-lock.json
+PUBLISHING.md
